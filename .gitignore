@@ -1,0 +1,19 @@
+# Model weights & generated packages
+*.gguf
+*.bin
+*.safetensors
+pkg-*/
+out/
+dl/
+
+# Logs and local benchmark outputs
+*.log
+*.jsonl
+metrics_*.txt
+bench_*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/

@@ -1,0 +1,56 @@
+{
+  "hardware": {
+    "gpu": "AMD Radeon RX 7900 XTX (24 GiB, gfx1100)",
+    "runtime": "hrx-loom 0.3.0 (amdgpu backend)",
+    "target_model": "unsloth/Qwen3.8-27B-UD-Q4_K_XL (KV int8)",
+    "draft_model": "incoai/Qwen3.8-27B-DFlash2-GGUF (Q4_K_M, 1.054 GiB)"
+  },
+  "short_5_items_df32k": {
+    "baseline_n32k": {
+      "prose_ja": {"decode_tok_s": 41.72},
+      "count_ja": {"decode_tok_s": 41.71},
+      "code_py": {"decode_tok_s": 41.72},
+      "think_math": {"decode_tok_s": 41.68},
+      "ctx8k_summary": {"prompt_tokens": 7298, "prefill_tok_s": 1466.9, "decode_tok_s": 39.50}
+    },
+    "dflash2_q4_base": {
+      "prose_ja": {"decode_tok_s": 42.97, "speedup": 1.03, "exact_match": true},
+      "count_ja": {"decode_tok_s": 200.56, "speedup": 4.81, "exact_match": true},
+      "code_py": {"decode_tok_s": 143.89, "speedup": 3.45, "exact_match": true},
+      "think_math": {"decode_tok_s": 173.46, "speedup": 4.16, "exact_match": true},
+      "ctx8k_summary": {"prompt_tokens": 7298, "prefill_tok_s": 1452.3, "decode_tok_s": 59.60, "speedup": 1.51, "exact_match": true},
+      "mean_tau": 3.62
+    },
+    "dflash2_q4_opt_v4": {
+      "prose_ja": {"decode_tok_s": 43.66, "speedup": 1.05, "exact_match": true},
+      "count_ja": {"decode_tok_s": 205.31, "speedup": 4.92, "exact_match": true},
+      "code_py": {"decode_tok_s": 147.12, "speedup": 3.53, "exact_match": true},
+      "think_math": {"decode_tok_s": 178.22, "speedup": 4.28, "exact_match": true},
+      "ctx8k_summary": {"prompt_tokens": 7298, "prefill_tok_s": 1456.7, "decode_tok_s": 60.21, "speedup": 1.52, "exact_match": false}
+    }
+  },
+  "thinking_on_8_items_df192k_p512": [
+    {"test": "think_ja_prose", "prompt_tokens": 72, "gen": 512, "base_decode": 41.73, "q4_decode": 69.74, "v4_decode": 72.10, "v4_speedup": 1.73, "tau": 2.72, "v4_exact_match": true},
+    {"test": "think_ja_tech", "prompt_tokens": 80, "gen": 512, "base_decode": 41.76, "q4_decode": 72.73, "v4_decode": 75.13, "v4_speedup": 1.80, "tau": 2.84, "v4_exact_match": true},
+    {"test": "think_en_tech", "prompt_tokens": 79, "gen": 512, "base_decode": 41.75, "q4_decode": 63.87, "v4_decode": 65.30, "v4_speedup": 1.56, "tau": 2.47, "v4_exact_match": true},
+    {"test": "think_code_py", "prompt_tokens": 82, "gen": 512, "base_decode": 41.74, "q4_decode": 129.10, "v4_decode": 130.04, "v4_speedup": 3.12, "tau": 4.91, "v4_exact_match": true},
+    {"test": "think_math", "prompt_tokens": 74, "gen": 512, "base_decode": 41.76, "q4_decode": 96.33, "v4_decode": 98.15, "v4_speedup": 2.35, "tau": 3.70, "v4_exact_match": true},
+    {"test": "think_ctx8k", "prompt_tokens": 8108, "gen": 512, "base_prefill": 1475.9, "base_decode": 39.50, "q4_prefill": 1389.5, "q4_decode": 65.62, "v4_prefill": 1383.9, "v4_decode": 68.96, "v4_speedup": 1.75, "tau": 2.92},
+    {"test": "think_ctx32k", "prompt_tokens": 28874, "gen": 512, "base_prefill": 1304.3, "base_decode": 36.36, "q4_prefill": 1227.3, "q4_decode": 53.80, "v4_prefill": 1226.3, "v4_decode": 58.49, "v4_speedup": 1.61, "tau": 2.92},
+    {"test": "think_ctx64k", "prompt_tokens": 59863, "gen": 512, "base_prefill": 1101.0, "base_decode": 32.52, "q4_prefill": 1036.4, "q4_decode": 43.71, "v4_prefill": 1037.6, "v4_decode": 46.25, "v4_speedup": 1.42, "tau": 2.84}
+  ],
+  "long_context_non_thinking": [
+    {"test": "ctx32k_summary", "prompt_tokens": 28835, "gen": 256, "base_prefill": 1166.6, "base_decode": 36.27, "q4_prefill": 1223.9, "q4_decode": 61.86, "q4_speedup": 1.71},
+    {"test": "ctx64k_summary", "prompt_tokens": 59824, "gen": 256, "base_prefill": 1100.8, "base_decode": 32.52, "q4_prefill": 1039.7, "q4_decode": 49.17, "q4_speedup": 1.51},
+    {"test": "ctx110k_summary", "prompt_tokens": 104809, "gen": 256, "base_prefill": 873.7, "base_decode": 28.25, "q4_prefill": 844.8, "q4_decode": 32.43, "v4_prefill": 844.7, "v4_decode": 36.65, "v4_speedup": 1.30}
+  ],
+  "qa_40_questions_170k": {
+    "preset": "df192k-p256",
+    "slab_flags": "--weight_slab_bytes=128mib --state_slab_bytes=8mib",
+    "passed": 40,
+    "total": 40,
+    "max_prompt_tokens": 161441,
+    "peak_vram_gib": 23.70,
+    "mean_tau": 3.14
+  }
+}
